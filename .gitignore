@@ -1,0 +1,26 @@
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Dataset
+dataset/
+*.zip
+*.crdownload
+
+# Local application data
+data/plantguard_data.json
+
+# Temporary files
+.DS_Store
+data/plantguard_data.json
+data/treatment_photos/
+predicted_mask.png
+test_leaf.jpg.JPG
