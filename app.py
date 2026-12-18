@@ -30,10 +30,58 @@ from src.gemini_assistant import render_farmer_assistant
 # IMAGE QUALITY + BILINGUAL + SPEECH HELPERS
 # ==========================================
 import json
+import base64
 import streamlit.components.v1 as components
 from io import BytesIO
 from PIL import Image
 import numpy as np
+
+def show_image(image, caption="", width=700):
+    """Render images inline as base64 to avoid Streamlit media-file serving issues."""
+    if image is None:
+        st.warning("Image data is unavailable.")
+        return
+
+    try:
+        if isinstance(image, (bytes, bytearray)):
+            pil_image = Image.open(BytesIO(image)).convert("RGB")
+        elif isinstance(image, Image.Image):
+            pil_image = image.convert("RGB")
+        else:
+            arr = np.asarray(image)
+            if arr.dtype == np.bool_:
+                arr = arr.astype(np.uint8) * 255
+            elif np.issubdtype(arr.dtype, np.floating):
+                if arr.size and np.nanmax(arr) <= 1.0:
+                    arr = arr * 255.0
+                arr = np.nan_to_num(arr)
+                arr = np.clip(arr, 0, 255).astype(np.uint8)
+            else:
+                arr = np.clip(arr, 0, 255).astype(np.uint8)
+
+            if arr.ndim == 2:
+                pil_image = Image.fromarray(arr, mode="L")
+            elif arr.ndim == 3 and arr.shape[-1] in (3, 4):
+                pil_image = Image.fromarray(arr)
+            else:
+                raise ValueError(f"Unsupported image shape: {arr.shape}")
+
+        buffer = BytesIO()
+        pil_image.save(buffer, format="PNG")
+        encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
+        safe_caption = (caption or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        st.markdown(
+            f'<div style="margin:8px 0 16px 0;">'
+            f'<img src="data:image/png;base64,{encoded}" '
+            f'style="display:block;width:100%;max-width:{int(width)}px;height:auto;'
+            f'object-fit:contain;border-radius:12px;" />'
+            f'<div style="font-size:0.9rem;margin-top:6px;color:#e8f6eb;">{safe_caption}</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    except Exception as exc:
+        st.error(f"Could not render image: {exc}")
+
 
 def image_quality_report(raw):
     im = Image.open(BytesIO(raw)).convert("RGB")
@@ -592,7 +640,7 @@ elif page == "Disease Detection":
 
         raw = uploaded.getvalue()
 
-        st.image(raw, caption="Uploaded leaf photo", width=360)
+        show_image(raw, caption="Uploaded leaf photo", width=360)
         quality = image_quality_report(raw)
         st.session_state["pg_last_quality"] = quality
         st.markdown("### 📷 Image Quality")
@@ -682,19 +730,19 @@ elif page == "Disease Detection":
         overlay = result.get("overlay")
         left, right = st.columns(2)
         if original_image is not None:
-            left.image(original_image, caption="Original plant / leaf image", use_container_width=True)
+            show_image(original_image, caption="Original plant / leaf image", width=650)
         if overlay is not None:
-            right.image(overlay, caption="Disease area highlighted in red", use_container_width=True)
+            show_image(overlay, caption="Disease area highlighted in red", width=650)
         else:
             right.info("Segmentation overlay unavailable. Check that the trained segmentation model returns a lesion mask.")
 
         if result.get("gradcam") is not None:
-            st.image(result["gradcam"], caption="Grad-CAM — regions influencing the classifier", use_container_width=True)
+            show_image(result["gradcam"], caption="Grad-CAM — regions influencing the classifier", width=900)
         else:
             st.info("Grad-CAM unavailable. It needs a compatible trained CNN with an accessible convolution layer.")
         if result.get("mask") is not None:
             with st.expander("View raw segmentation mask"):
-                st.image(result["mask"], caption="Raw affected-region mask", clamp=True, use_container_width=True)
+                show_image(result["mask"], caption="Raw affected-region mask", width=650)
 
         st.markdown("### 🩺 Treatment & Recovery Guidance")
         advice = result.get("recommendation", "Confirm diagnosis with a local agricultural expert.")
