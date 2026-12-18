@@ -39,33 +39,33 @@ The application combines a TensorFlow/Keras image-analysis pipeline with optiona
 
 The following gallery is designed for screenshots captured from the actual PlantGuard application.
 
-> **Screenshot files must exist in the repository at the paths below for GitHub to render them.** Add the cropped original screenshots to the repository's `screenshots/` directory using these exact filenames.
+> **Screenshot files must exist in the repository at the paths below for GitHub to render them.** The screenshots below are stored in the repository root alongside `README.md`.
 
 ### Dashboard and plant management
 
 | Application overview | Plant registry |
 |---|---|
-| ![PlantGuard overview](screenshots/overview.jpg) | ![Plant registry](screenshots/plant-registry.jpg) |
+| ![PlantGuard overview](overview.jpg) | ![Plant registry](plant-registry.jpg) |
 
 ### Disease screening and visual explainability
 
 | Uploaded leaf and image quality | Disease prediction |
 |---|---|
-| ![Image quality report](screenshots/image-quality.jpg) | ![Disease prediction](screenshots/prediction.jpg) |
+| ![Image quality report](image-quality.jpg) | ![Disease prediction](prediction.jpg) |
 
 | Segmentation overlay | Grad-CAM visualization |
 |---|---|
-| ![Segmentation overlay](screenshots/segmentation.jpg) | ![Grad-CAM heatmap](screenshots/gradcam.jpg) |
+| ![Segmentation overlay](segmentation.jpg) | ![Grad-CAM heatmap](gradcam.jpg) |
 
 ### Crop support and monitoring
 
 | Farmer Assistant | Recovery Tracker |
 |---|---|
-| ![Farmer Assistant](screenshots/farmer-assistant.jpg) | ![Recovery Tracker](screenshots/recovery-tracker.jpg) |
+| ![Farmer Assistant](farmer-assistant.jpg) | ![Recovery Tracker](recovery-tracker.jpg) |
 
 | Weather and crop alerts | Backup and restore |
 |---|---|
-| ![Weather alerts](screenshots/weather-alerts.jpg) | ![Backup and restore](screenshots/backup-restore.jpg) |
+| ![Weather alerts](weather-alerts.jpg) | ![Backup and restore](backup-restore.jpg) |
 
 ---
 
@@ -222,17 +222,16 @@ PlantGaurd/
 |   |-- plantguard_data.json       # Created locally at runtime
 |   |-- treatment_photos/          # Runtime photos
 |
-|-- screenshots/                   # README application screenshots
-|   |-- overview.jpg
-|   |-- plant-registry.jpg
-|   |-- image-quality.jpg
-|   |-- prediction.jpg
-|   |-- segmentation.jpg
-|   |-- gradcam.jpg
-|   |-- farmer-assistant.jpg
-|   |-- recovery-tracker.jpg
-|   |-- weather-alerts.jpg
-|   |-- backup-restore.jpg
+|-- overview.jpg                  # Application dashboard screenshot
+|-- plant-registry.jpg             # Plant registry screenshot
+|-- image-quality.jpg              # Image quality screenshot
+|-- prediction.jpg                 # Disease prediction screenshot
+|-- segmentation.jpg               # Segmentation result screenshot
+|-- gradcam.jpg                    # Grad-CAM visualization screenshot
+|-- farmer-assistant.jpg           # Farmer Assistant screenshot
+|-- recovery-tracker.jpg           # Recovery Tracker screenshot
+|-- weather-alerts.jpg             # Weather alerts screenshot
+|-- backup-restore.jpg             # Backup and restore screenshot
 |
 |-- src/
     |-- classifier.py
