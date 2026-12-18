@@ -1,76 +1,162 @@
-# 🌿 PlantGuard AI
-### AI-Powered Plant Disease Detection & Crop Care Assistant
+# PlantGuard AI
+## AI-Based Plant Disease Detection and Crop Health Support
 
-PlantGuard AI is a Streamlit-based plant health support application designed to help users inspect plant leaf images, understand possible disease symptoms, and keep track of crop-care activities. It combines a machine-learning inference pipeline with visual analysis hooks, practical recommendations, weather information, and a bilingual AI farmer assistant.
+PlantGuard AI is a computer-vision application built to support early plant-health assessment. Users can upload a leaf image, view the configured model's prediction, and access supporting tools for visual analysis, crop-care guidance, weather awareness, and scan record management.
 
-> **Note:** PlantGuard is a decision-support prototype, not a substitute for diagnosis by an agricultural expert. Model predictions and affected-area estimates should be independently validated before being used for treatment decisions.
+The application is developed with Python and Streamlit, using TensorFlow/Keras for deep-learning inference and Google Gemini for the bilingual farmer assistant.
+
+> **Disclaimer:** PlantGuard is an academic decision-support prototype. Its predictions and image-based estimates are not a confirmed agronomic diagnosis. Important disease and treatment decisions should be verified with a qualified agricultural expert or local KVK.
 
 ---
 
-## ✨ Key Features
+## Table of Contents
+- [Project Overview](#project-overview)
+- [Application Features](#application-features)
+- [Technology Stack](#technology-stack)
+- [System Workflow](#system-workflow)
+- [System Architecture](#system-architecture)
+- [Repository Structure](#repository-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Model Requirements](#model-requirements)
+- [Deployment](#deployment)
+- [Limitations and Responsible Use](#limitations-and-responsible-use)
+- [Contributing](#contributing)
+- [Project Information](#project-information)
 
-| Feature | What it does |
+---
+
+## Project Overview
+
+Plant diseases can affect crop quality and productivity. PlantGuard explores how deep learning and computer vision can help users inspect leaf images and organize plant-health observations in one application.
+
+The image-analysis pipeline can combine:
+1. **Disease classification** to predict a class supported by the trained model.
+2. **Confidence reporting** to show the classifier's confidence for its prediction.
+3. **Image segmentation** to estimate the image area marked by the configured segmentation model.
+4. **Grad-CAM explainability** to visualize image regions that influence a model prediction, when the integration is compatible with the trained architecture.
+5. **Care guidance** to provide general next steps associated with supported prediction labels.
+
+Additional modules support crop monitoring, weather information, and farmer queries.
+
+---
+
+## Application Features
+
+| Module | Description |
 |---|---|
-| 🌱 Plant disease classification | Analyzes an uploaded leaf image using the configured classification model. |
-| 🔎 Prediction confidence | Displays the model's confidence alongside the predicted class. Confidence is not the same as disease severity. |
-| 🧩 Affected-area analysis | Supports an optional segmentation model to estimate the portion of the image marked as affected. |
-| 🔥 Grad-CAM explainability hook | Includes an optional Grad-CAM integration for visualizing image regions influencing a prediction. Compatibility depends on the trained model architecture. |
-| 💡 Disease-care recommendations | Provides general care and prevention guidance for supported prediction labels. |
-| 🤖 Gemini Farmer Assistant | Answers agriculture-related questions in simple Hindi or English and can use the latest scan as context. |
-| 🌦️ Weather information | Retrieves current weather details for a searched city using Open-Meteo services. |
-| ⚠️ Weather-related crop alerts | Shows basic humidity, rainfall, and temperature screening alerts. These are general alerts, not disease forecasts. |
-| 🪴 Plant registry & scan history | Stores plant records and previous scan information. |
-| 📝 Treatment & recovery logs | Helps record treatment activities and follow-up observations. |
-| 🔔 Reminders & advisory requests | Saves follow-up reminders and local agricultural advisory requests. |
-| 💾 Data backup & restore | Supports JSON backup and restoration of application records. |
+| Image-based disease classification | Processes an uploaded leaf image with the configured TensorFlow/Keras classifier. |
+| Prediction confidence | Displays the classifier's confidence score with the predicted class. |
+| Affected-area segmentation | Uses an optional segmentation model to generate a mask and image-area estimate. |
+| Grad-CAM visualization | Provides an optional model-explanation visualization; availability depends on model architecture compatibility. |
+| Disease-care recommendations | Displays general prevention and care guidance for supported labels. |
+| Gemini Farmer Assistant | Provides agriculture-focused responses in Hindi or English and can use the latest scan context. |
+| Weather information | Retrieves current weather information for a searched city through Open-Meteo. |
+| Weather-related alerts | Applies basic humidity, rainfall, and temperature thresholds to show general crop-care alerts. |
+| Plant and scan records | Maintains plant registry entries and scan history in local JSON storage. |
+| Treatment and recovery logs | Records treatment activities and follow-up observations. |
+| Reminders and advisory requests | Saves reminders and local agricultural advisory requests. |
+| Backup and restore | Exports and restores application records using JSON. |
 
 ---
 
-## 🧰 Tech Stack
+## Technology Stack
 
-- **Language:** Python
-- **Web application:** Streamlit
-- **Deep learning:** TensorFlow, Keras
-- **Image processing:** OpenCV, Pillow, NumPy
-- **Data handling:** Pandas, JSON
-- **AI assistant:** Google Gemini API (google-genai)
-- **Weather data:** Open-Meteo
-- **Configuration:** python-dotenv
+| Area | Tools and Libraries |
+|---|---|
+| Programming language | Python |
+| Web application | Streamlit |
+| Deep learning | TensorFlow, Keras |
+| Image processing | OpenCV, Pillow, NumPy |
+| Data handling | Pandas, JSON |
+| Generative AI assistant | Google Gemini API (google-genai) |
+| Weather service | Open-Meteo |
+| Configuration | python-dotenv |
 
 ---
 
-## 🏗️ Project Structure
+## System Workflow
 
-~~~text
-PlantGaurd/
-│
-├── app.py                    # Main Streamlit application
-├── requirements.txt           # Python dependencies
-├── .env.example              # Example environment variables
-│
-├── models/
-│   ├── classifier.keras      # Required: trained classification model
-│   ├── class_names.json      # Required: class-label mapping
-│   └── segmenter.keras       # Optional: segmentation model
-│
-├── data/
-│   └── plantguard_data.json  # Local application records (created at runtime)
-│
-└── src/
-    ├── classifier.py         # Image classification
-    ├── segmenter.py          # Affected-area segmentation
-    ├── gradcam.py            # Grad-CAM integration
-    ├── pipeline.py            # Image analysis pipeline
-    ├── recommendations.py    # Disease-care recommendations
-    ├── gemini_assistant.py   # Gemini-powered farmer assistant
-    ├── features.py           # Weather, alerts and advisory features
-    ├── storage.py            # JSON storage and backup utilities
-    └── ui.py                 # UI helpers
+The following flow describes the intended image-analysis path in the application.
+
+~~~mermaid
+flowchart TD
+    A([Start]) --> B[Open PlantGuard application]
+    B --> C[Upload plant leaf image]
+    C --> D[Image validation and preprocessing]
+    D --> E[Load trained classification model]
+    E --> F[Predict plant disease class]
+    F --> G[Display prediction and confidence]
+    G --> H{Optional analysis available?}
+    H -->|Segmentation model available| I[Generate segmentation mask]
+    H -->|Grad-CAM compatible| J[Generate Grad-CAM visualization]
+    H -->|Not available| K[Skip optional visualization]
+    I --> L[Display available visual results]
+    J --> L
+    K --> L
+    G --> M[Generate general care recommendations]
+    L --> N[Show analysis results]
+    M --> N
+    N --> O([End])
+~~~
+
+## System Architecture
+
+~~~mermaid
+flowchart LR
+    U[User] --> UI[Streamlit Interface]
+    UI --> P[Image Analysis Pipeline]
+    P --> PRE[Image Preprocessing]
+    PRE --> CL[Classifier]
+    CL --> OUT[Prediction and Confidence]
+    P --> SEG[Segmentation Module]
+    P --> GC[Grad-CAM Module]
+    OUT --> REC[Recommendation Module]
+    UI --> GA[Gemini Farmer Assistant]
+    UI --> WX[Weather and Alert Features]
+    UI --> DB[JSON Storage]
+    SEG --> UI
+    GC --> UI
+    REC --> UI
+    GA --> UI
+    WX --> UI
+    DB --> UI
 ~~~
 
 ---
 
-## 🚀 Run Locally
+## Repository Structure
+
+~~~text
+PlantGaurd/
+|
+|-- app.py
+|-- requirements.txt
+|-- .env.example
+|-- models/
+|   |-- classifier.keras
+|   |-- class_names.json
+|   |-- segmenter.keras
+|
+|-- data/
+|   |-- .gitkeep
+|
+|-- src/
+|   |-- classifier.py
+|   |-- segmenter.py
+|   |-- gradcam.py
+|   |-- pipeline.py
+|   |-- recommendations.py
+|   |-- gemini_assistant.py
+|   |-- features.py
+|   |-- storage.py
+|   |-- ui.py
+|
+|-- README.md
+~~~
+
+---
+
+## Installation and Setup
 
 ### 1. Clone the repository
 
@@ -81,126 +167,117 @@ cd PlantGaurd
 
 ### 2. Create a virtual environment
 
-**Windows (PowerShell):**
+Python 3.11 is recommended for this project environment.
+
+**Windows PowerShell**
 
 ~~~powershell
 py -3.11 -m venv venv
 .\venv\Scripts\Activate.ps1
 ~~~
 
-If PowerShell blocks activation, run the environment's Python directly:
-
-~~~powershell
-.\venv\Scripts\python.exe -m pip install --upgrade pip
-~~~
+If environment activation is restricted, invoke the environment's Python executable directly.
 
 ### 3. Install dependencies
 
 ~~~bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ~~~
 
-### 4. Configure environment variables
+### 4. Configure Gemini API access
 
-Create a file named .env in the project root. Add your Gemini API key:
+Create a `.env` file in the project root and add your key:
 
 ~~~env
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-3.1-flash-lite
 ~~~
 
-Get an API key from [Google AI Studio](https://aistudio.google.com/).
+Create an API key through [Google AI Studio](https://aistudio.google.com/).
 
-Keep .env private. **Never commit API keys or other secrets to GitHub.**
+Do not commit `.env` or expose API keys in source code, screenshots, or public issue reports. For Streamlit Community Cloud, configure these values through the app's Secrets settings.
 
-### 5. Add the trained model files
-
-Place the required model assets in the models/ directory:
-
-- classifier.keras
-- class_names.json
-
-For optional affected-area segmentation, also add a compatible:
-
-- segmenter.keras
-
-The model files and class mapping must match the preprocessing and output format expected by the code. The repository does not claim model accuracy or validation metrics; evaluate the trained model on an independent test set before reporting performance.
-
-### 6. Start the application
+### 5. Start the application
 
 ~~~bash
 streamlit run app.py
 ~~~
 
-The app will open in your browser, usually at http://localhost:8501.
+Open the local URL shown in the terminal (normally `http://localhost:8501`).
 
 ---
 
-## ☁️ Deploy on Streamlit Community Cloud
+## Model Requirements
 
-1. Push the project to a GitHub repository.
+The repository includes model-related assets under `models/`.
+
+| File | Purpose |
+|---|---|
+| `classifier.keras` | Trained image-classification model |
+| `class_names.json` | Mapping between model outputs and class labels |
+| `segmenter.keras` | Segmentation model used for optional affected-area analysis |
+
+The model files must match the preprocessing, input dimensions, output format, and class ordering expected by the source code.
+
+Grad-CAM depends on the trained classifier's layer structure. A compatible convolutional layer and model graph are required; therefore, Grad-CAM output should not be assumed to work with every model architecture.
+
+No accuracy, F1-score, dataset size, or segmentation metric is stated here. Add evaluation results only after measuring them on a documented, independent test set.
+
+---
+
+## Deployment
+
+### Streamlit Community Cloud
+
+1. Push the repository to GitHub.
 2. Open [Streamlit Community Cloud](https://share.streamlit.io/).
-3. Connect your GitHub account and choose the PlantGaurd repository.
-4. Set the main file path to app.py.
-5. Add required secrets in the app's **Settings → Secrets** section, for example:
+3. Connect GitHub and select the `PlantGaurd` repository.
+4. Set the application entry point to `app.py`.
+5. Add the Gemini configuration in **App settings → Secrets**:
 
 ~~~toml
 GEMINI_API_KEY = "your_gemini_api_key"
 GEMINI_MODEL = "gemini-3.1-flash-lite"
 ~~~
 
-6. Deploy the app.
+6. Deploy the application and review the deployment logs.
 
-Make sure the trained model files are available to the deployed app. Large model files may need an appropriate external storage or download setup. Also note that local JSON files on hosted environments may not provide permanent storage across rebuilds or restarts; use persistent storage for production use.
-
----
-
-## 🧠 How the Analysis Works
-
-1. The user uploads a plant-leaf image.
-2. The image is prepared for the configured classifier.
-3. The classifier returns a predicted class and confidence score.
-4. If a compatible segmentation model is available, the app can generate an affected-area estimate.
-5. The optional Grad-CAM integration can generate a visual explanation when compatible with the trained model architecture.
-6. PlantGuard displays available analysis results and general care recommendations.
-7. The Farmer Assistant can answer follow-up questions in Hindi or English.
-
-**Important distinctions:**
-- Classification predicts a supported class; it does not guarantee a confirmed diagnosis.
-- Model confidence is not disease severity.
-- A segmentation percentage is an experimental image-area estimate, not a validated agronomic severity score.
-- Grad-CAM is an explanation aid, not a disease mask.
+Ensure model assets are accessible to the deployed app. Large model files may require an external model-storage or download strategy. The current JSON storage is local to the application environment; it should not be treated as durable production storage across all hosting restarts or rebuilds.
 
 ---
 
-## 🔐 Privacy & Responsible Use
+## Limitations and Responsible Use
 
-- Keep API keys in environment variables or Streamlit Secrets.
-- Do not upload private credentials, personal data, or confidential farmer records to a public repository.
-- Confirm important disease and treatment decisions with a qualified local agricultural expert or Krishi Vigyan Kendra (KVK).
-- Follow registered product labels and local agricultural guidance for any pesticide or chemical treatment.
+- A model prediction is not a confirmed diagnosis.
+- Confidence scores indicate model confidence, not disease severity or probability of successful treatment.
+- Segmentation output is an image-area estimate and is not a validated agronomic severity score.
+- Grad-CAM is an explanatory visualization, not a segmentation mask or proof of causality.
+- Weather alerts are based on simple thresholds and do not constitute disease forecasting.
+- Farmer Assistant responses are informational and should be checked against local crop conditions and expert advice.
+- Consult a qualified agricultural expert or KVK before making important treatment decisions.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions, bug reports, and suggestions are welcome.
+Contributions and suggestions are welcome.
 
 1. Fork the repository.
-2. Create a feature branch.
-3. Make and test your changes.
-4. Open a pull request with a clear description.
+2. Create a branch for your change.
+3. Implement and test the change.
+4. Submit a pull request with a concise explanation.
 
 ---
 
-## 👥 Project
+## Project Information
 
-**PlantGuard AI** — an academic project exploring the use of AI, deep learning, and computer vision for plant health support.
-
-**Repository:** [Aashusharma2005/PlantGaurd](https://github.com/Aashusharma2005/PlantGaurd)
+**Project:** PlantGuard AI  
+**Repository:** [Aashusharma2005/PlantGaurd](https://github.com/Aashusharma2005/PlantGaurd)  
+**Application framework:** Streamlit
 
 ---
 
 <p align="center">
-  <b>🌱 Building smarter tools for healthier plants.</b>
+  <strong>PlantGuard AI — Computer Vision for Plant Health Support</strong>
 </p>
