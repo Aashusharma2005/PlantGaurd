@@ -153,114 +153,155 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-:root {
-  --pg-bg: #071710;
-  --pg-panel: rgba(17, 43, 30, .82);
-  --pg-panel-strong: #102b1d;
-  --pg-border: rgba(132, 190, 145, .22);
-  --pg-green: #55c27a;
-  --pg-green-bright: #8be0a4;
-  --pg-text: #edf8ef;
-  --pg-muted: #a7c0ad;
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    max-width: 1450px;
 }
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], section.main {
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(39, 112, 69, .34), transparent 38%),
-    radial-gradient(ellipse at 92% 18%, rgba(27, 87, 57, .20), transparent 32%),
-    var(--pg-bg) !important;
-  color: var(--pg-text) !important;
-}
-.block-container {max-width: 1480px; padding-top: 1.25rem; padding-bottom: 3rem;}
-[data-testid="stHeader"] {background: rgba(7, 23, 16, .88) !important;}
-[data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
-  background: linear-gradient(180deg, #102e20 0%, #091b13 100%) !important;
-  border-right: 1px solid var(--pg-border);
-}
-[data-testid="stSidebar"] * {color: var(--pg-text) !important;}
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-  border-radius: 11px; padding: 7px 10px; margin: 2px 0;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-  background: rgba(85, 194, 122, .12);
-}
-h1,h2,h3,h4,h5,h6 {color: #f2fff4 !important; letter-spacing: -.025em;}
-.stApp p, .stApp li, .stApp label, .stApp [data-testid="stMarkdownContainer"] {color: #dceee1;}
-small, [data-testid="stCaptionContainer"] {color: var(--pg-muted) !important;}
-hr {border-color: var(--pg-border) !important;}
+
 div[data-testid="stMetric"] {
-  background: linear-gradient(145deg, rgba(27, 68, 45, .96), rgba(13, 37, 25, .96)) !important;
-  border: 1px solid var(--pg-border) !important;
-  border-radius: 18px !important;
-  padding: 18px 18px 16px !important;
-  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+    background: rgba(70,145,95,.08);
+    border: 1px solid rgba(70,145,95,.18);
+    padding: 14px 16px;
+    border-radius: 14px;
 }
-div[data-testid="stMetric"] label {color: #b7d1bd !important; font-size: .83rem !important;}
-div[data-testid="stMetric"] [data-testid="stMetricValue"] {color: #f4fff5 !important; font-weight: 700;}
-div[data-testid="stMetric"] [data-testid="stMetricDelta"] {font-size: .8rem;}
-[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {
-  background: var(--pg-panel) !important;
-  border: 1px solid var(--pg-border) !important;
-  border-radius: 17px !important;
+
+</style>
+
+<style>
+.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],.main,section.main,.block-container{
+ background:radial-gradient(ellipse at 12% 0%,#174b32 0%,#0b2619 48%,#06130c 100%)!important;color:#eef9f0!important}
+[data-testid="stHeader"]{background:rgba(6,19,12,.96)!important}
+[data-testid="stSidebar"],[data-testid="stSidebar"]>div:first-child{
+ background:linear-gradient(180deg,#103522,#071a10)!important;border-right:1px solid #376d4b!important}
+[data-testid="stSidebar"] *{color:#e7f5ea!important}
+.stApp p,.stApp label,.stApp span,.stApp li{color:#dfefe3}
+h1,h2,h3,h4,h5,h6{color:#f2fff4!important}
+div[data-testid="stMetric"]{background:linear-gradient(145deg,#1a402b,#10271a)!important;border:1px solid #3c7650!important;border-radius:15px;padding:13px}
+div[data-testid="stMetric"] label,div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#f2fff4!important}
+.stButton>button,.stDownloadButton>button,div[data-testid="stFormSubmitButton"]>button{
+ border-radius:11px!important;border:1px solid #68ad7d!important;background:linear-gradient(110deg,#23844e,#155b36)!important;color:white!important;font-weight:700!important}
+[data-testid="stTextInput"] input,[data-testid="stTextArea"] textarea,[data-testid="stNumberInput"] input,[data-testid="stDateInput"] input,[data-testid="stSelectbox"] div[data-baseweb="select"]{
+ background:#102b1c!important;color:#f0fff3!important;border-color:#477b56!important}
+[data-testid="stFileUploader"]{background:#102b1c!important;border:1px dashed #65a979!important;border-radius:14px;padding:8px}
+[data-testid="stExpander"]{background:#102b1c!important;border:1px solid #376b49!important;border-radius:14px}
+hr{border-color:#315c40!important}
+
+/* Dark green styling for Streamlit alerts and upload controls */
+[data-testid="stAlert"], [data-testid="stAlert"] > div,
+div[data-baseweb="notification"], div[data-baseweb="notification"] > div {
+    background: #173b29 !important;
+    color: #effff2 !important;
+    border: 1px solid #4d8b60 !important;
+    border-radius: 12px !important;
 }
-[data-testid="stExpander"] summary {color: var(--pg-text) !important;}
-.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button {
-  border-radius: 12px !important; border: 1px solid rgba(115, 215, 145, .48) !important;
-  background: linear-gradient(115deg, #25834b, #17643a) !important;
-  color: #fff !important; font-weight: 650 !important; min-height: 2.55rem;
-  box-shadow: 0 5px 16px rgba(13, 89, 45, .18);
-  transition: transform .15s ease, filter .15s ease;
+[data-testid="stAlert"] *, div[data-baseweb="notification"] * {
+    color: #effff2 !important;
 }
-.stButton > button:hover, .stDownloadButton > button:hover {
-  filter: brightness(1.12); transform: translateY(-1px);
-}
-[data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
-[data-testid="stNumberInput"] input, [data-testid="stDateInput"] input,
-[data-testid="stSelectbox"] [data-baseweb="select"] > div,
-[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
-  background: #0d281b !important; color: #f1fff4 !important;
-  border: 1px solid rgba(132, 190, 145, .35) !important; border-radius: 11px !important;
-}
-[data-testid="stFileUploader"] {
-  background: rgba(15, 43, 29, .72) !important;
-  border: 1px dashed rgba(113, 205, 139, .58) !important;
-  border-radius: 16px !important; padding: 10px !important;
+[data-testid="stFileUploader"], [data-testid="stFileUploader"] > section,
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] {
+    background: #102b1c !important;
+    color: #effff2 !important;
+    border-color: #65a979 !important;
 }
 [data-testid="stFileUploader"] button {
-  background: #1d7042 !important; color: white !important; border-radius: 9px !important;
+    background: #1b6840 !important;
+    color: #ffffff !important;
+    border: 1px solid #68ad7d !important;
 }
-[data-testid="stAlert"], div[data-baseweb="notification"] {
-  background: rgba(21, 57, 38, .92) !important; color: #effff2 !important;
-  border: 1px solid var(--pg-border) !important; border-radius: 14px !important;
+[data-testid="stFileUploader"] small, [data-testid="stFileUploader"] span,
+[data-testid="stFileUploader"] label, [data-testid="stFileUploader"] p {
+    color: #e8f6eb !important;
 }
-[data-testid="stAlert"] * , div[data-baseweb="notification"] * {color: #effff2 !important;}
-[data-baseweb="popover"] *, [data-baseweb="menu"] *, [role="listbox"] *, [role="option"] {
-  background-color: #153b28 !important; color: #effff2 !important;
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+    background: #102b1c !important;
+    color: #f0fff3 !important;
+    border-color: #477b56 !important;
 }
-[data-testid="stDataFrame"], [data-testid="stTable"] {
-  border: 1px solid var(--pg-border) !important; border-radius: 14px !important; overflow: hidden;
+[data-baseweb="popover"] *, [data-baseweb="menu"] *,
+[role="listbox"] *, [role="option"] {
+    background-color: #173b29 !important;
+    color: #effff2 !important;
 }
-[data-testid="stPlotlyChart"], [data-testid="stVegaLiteChart"],
-[data-testid="stLineChart"], [data-testid="stAreaChart"], [data-testid="stPyplot"] {
-  background: rgba(13, 37, 25, .78) !important; border: 1px solid var(--pg-border) !important;
-  border-radius: 16px !important; padding: 8px !important;
+[data-testid="stMarkdownContainer"] blockquote {
+    background: #173b29 !important;
+    color: #effff2 !important;
+    border-left: 4px solid #65a979 !important;
+    padding: 10px 14px !important;
 }
-[data-testid="stProgress"] > div > div {background: #245c3b !important; border-radius: 99px;}
-[data-testid="stProgress"] > div > div > div {background: linear-gradient(90deg,#3ca765,#91dfa6) !important;}
-.pg-page-hero {
-  padding: 24px 26px; margin: 4px 0 22px; border-radius: 22px;
-  background: linear-gradient(115deg, rgba(25,79,49,.92), rgba(13,40,27,.82));
-  border: 1px solid rgba(130,196,145,.25);
-  box-shadow: 0 16px 40px rgba(0,0,0,.16);
+
+/* Dark chart panels: black plotting area with white labels and axes */
+[data-testid="stVegaLiteChart"],
+[data-testid="stArrowVegaLiteChart"],
+[data-testid="stLineChart"],
+[data-testid="stAreaChart"],
+[data-testid="stPlotlyChart"],
+[data-testid="stDeckGlChart"],
+[data-testid="stPyplot"] {
+    background: #000000 !important;
+    border: 1px solid #333333 !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
 }
-.pg-eyebrow {color:#91dba5; font-size:.73rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase;}
-.pg-page-title {font-size:clamp(1.75rem,3vw,2.45rem); line-height:1.12; font-weight:800; margin:7px 0 8px; color:#f4fff5;}
-.pg-page-subtitle {font-size:.96rem; color:#b7d2be; margin:0;}
-.pg-section-label {color:#8ed9a2; font-size:.72rem; letter-spacing:.12em; font-weight:750; text-transform:uppercase;}
-@media (max-width: 700px) {
-  .block-container {padding-left: 1rem; padding-right: 1rem;}
-  .pg-page-hero {padding: 19px; border-radius: 17px;}
+[data-testid="stVegaLiteChart"] > div,
+[data-testid="stArrowVegaLiteChart"] > div,
+[data-testid="stLineChart"] > div,
+[data-testid="stAreaChart"] > div,
+[data-testid="stPlotlyChart"] > div {
+    background: #000000 !important;
 }
+.vega-embed, .vega-embed canvas, .vega-embed svg {
+    background: #000000 !important;
+}
+.vega-embed .background,
+.vega-embed svg rect[fill="#fff"],
+.vega-embed svg rect[fill="white"] {
+    fill: #000000 !important;
+}
+.vega-embed text,
+.vega-embed .role-axis text,
+.vega-embed .role-legend text {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+}
+.vega-embed .role-axis path,
+.vega-embed .role-axis line,
+.vega-embed .role-grid line {
+    stroke: #777777 !important;
+}
+[data-testid="stPlotlyChart"] * {
+    color: #ffffff !important;
+}
+
+/* Requested: make white content cards black with white text */
+[data-testid="stMetric"],
+[data-testid="stExpander"],
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stAlert"],
+[data-testid="stNotification"],
+div[data-baseweb="notification"] {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+[data-testid="stMetric"] *,
+[data-testid="stExpander"] *,
+[data-testid="stDataFrame"] *,
+[data-testid="stTable"] *,
+[data-testid="stVerticalBlockBorderWrapper"] *,
+[data-testid="stAlert"] *,
+[data-testid="stNotification"] *,
+div[data-baseweb="notification"] * {
+    color: #ffffff !important;
+}
+
 </style>
+
 """, unsafe_allow_html=True)
 
 
